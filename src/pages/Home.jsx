@@ -37,7 +37,7 @@ function Home() {
                 </div>
 
                 <div className="image-frame">
-                    <img src="/profile pic.jpeg" alt="Portrait of Kylie" />
+                    <img src={`${import.meta.env.BASE_URL}profile%20pic.jpeg`} alt="Portrait of Kylie" />
                     <span className="image-number">KG—01</span>
                 </div>
 
