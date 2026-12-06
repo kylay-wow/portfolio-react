@@ -69,7 +69,7 @@ function Contact() {
         <footer className="footer" id='contact'>
 
             <div className="footer-main">
-                <span className="section-number">04 — GET IN TOUCH</span>
+                <span className="section-number">05 — GET IN TOUCH</span>
 
                 <h2>
                     LET'S MAKE<br />

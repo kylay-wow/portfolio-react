@@ -1,5 +1,9 @@
+import useFetch from '../hooks/useFetch'
 
 function About() {
+    const { data, loading, error } = useFetch(
+    'https://api.github.com/users/kylay-wow'
+    )
     return (
         <>
             {/* ABOUT */}
@@ -35,12 +39,35 @@ function About() {
 
             </section>
 
+            {/* GITHUB PROFILE */}
+            <section className="github-profile">
+                <span className="section-number">02 — GITHUB PROFILE</span>
+
+                {loading && <p>Loading GitHub profile...</p>}
+
+                {error && <p>{error}</p>}
+
+                {data && (
+                    <div>
+                        <img
+                            src={data.avatar_url}
+                            alt="GitHub avatar"
+                            width="120"
+                        />
+
+                        <h3>{data.name || data.login}</h3>
+                        <p>{data.bio || 'No bio available.'}</p>
+                        <p>Followers: {data.followers}</p>
+                    </div>
+                )}
+            </section>
+
             {/* SKILLS */}
             <section className="skills" id="skills">
 
                 <div className="section-title-row">
                     <div>
-                        <span className="section-number">02 — CAPABILITIES</span>
+                        <span className="section-number">03 — CAPABILITIES</span>
                         <h2>
                             WHAT I <span className="lime-text">BRING.</span>
                         </h2>

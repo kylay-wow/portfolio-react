@@ -28,7 +28,7 @@ function App() {
                 <Route path="about" element={<Portfolio />} />
                 <Route path="projects" element={<Portfolio />} />
                 <Route path="contact" element={<Portfolio />} />
-                <Route path="projects/:id" element={<ProjectDetail />} />
+                <Route path="projects/:name" element={<ProjectDetail />} />
                 <Route path="*" element={<NotFound />} />
             </Route>
         </Routes>
