@@ -7,7 +7,7 @@ const filePath = new URL('./messages.json', import.meta.url);
 
 const allowedOrigins = [
     'http://localhost:5173',
-    process.env.FRONTEND_ORIGIN
+    'https://kylay-wow.github.io'
 ].filter(Boolean);
 
 const server = createServer((req, res) => {
