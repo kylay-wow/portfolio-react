@@ -8,6 +8,10 @@ function Contact() {
         message: ''
     })
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [submitError, setSubmitError] = useState('');
+
     const [errors, setErrors] = useState({})
     const [submitted, setSubmitted] = useState(false)
 
