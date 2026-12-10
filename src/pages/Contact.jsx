@@ -82,7 +82,7 @@ function Contact() {
                 throw new Error(data.message);
             }
 
-            setSubmitted(true);
+            setSubmitted(data.message);
             setFormData({ name: '', email: '', message: '' });
 
         } catch (error) {
@@ -155,7 +155,7 @@ function Contact() {
 
                 {submitted && (
                     <p className="success-message">
-                        Message submitted successfully!
+                        Backend response: {submitted}
                     </p>
                 )}
             </div>
