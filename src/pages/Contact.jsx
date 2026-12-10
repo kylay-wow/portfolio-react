@@ -47,23 +47,46 @@ function Contact() {
         return newErrors
     }
 
-    function handleSubmit(e) {
-        e.preventDefault()
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-        const validationErrors = validateForm()
-        setErrors(validationErrors)
+        const validationErrors = validateForm();
+        setErrors(validationErrors);
+        setSubmitError('');
 
-        if (Object.keys(validationErrors).length === 0) {
-            console.log('Form submitted:', formData)
-            setSubmitted(true)
-
-            setFormData({
-                name: '',
-                email: '',
-                message: ''
-            })
+        if (Object.keys(validationErrors).length !== 0) {
+            return;
         }
-    }
+
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/contact`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message);
+            }
+
+            setSubmitted(true);
+            setFormData({ name: '', email: '', message: '' });
+
+        } catch (error) {
+            setSubmitError(error.message || 'Something went wrong.');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <footer className="footer" id='contact'>
@@ -119,8 +142,12 @@ function Contact() {
                         <p className="form-error">{errors.message}</p>
                     )}
 
-                    <button type="submit">SEND MESSAGE ↗</button>
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                    </button>
                 </form>
+
+                {submitError && <p className="error">{submitError}</p>}
 
                 {submitted && (
                     <p className="success-message">
